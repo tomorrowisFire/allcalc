@@ -1,0 +1,19 @@
+{
+    "schemaVersion":  1,
+    "datasetId":  "kr-fuel",
+    "jurisdiction":  "KR",
+    "currency":  "KRW",
+    "unit":  "L",
+    "source":  "Opinet KR Average",
+    "sourceUrl":  "https://www.opinet.co.kr/",
+    "asOf":  "2026-12-22T00:00:00Z",
+    "publishedAt":  "2026-12-22T05:37:41Z",
+    "validFrom":  "2026-12-22T00:00:00Z",
+    "validTo":  "2027-01-21T00:00:00Z",
+    "revision":  20261222,
+    "values":  {
+                   "gasoline":  "1650",
+                   "diesel":  "1510",
+                   "lpg":  "1020"
+               }
+}
