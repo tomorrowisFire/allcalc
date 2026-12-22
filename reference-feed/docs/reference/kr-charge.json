@@ -1,0 +1,19 @@
+{
+    "schemaVersion":  1,
+    "datasetId":  "kr-charge",
+    "jurisdiction":  "KR",
+    "currency":  "KRW",
+    "unit":  "kWh",
+    "source":  "KEPCO EV Charging",
+    "sourceUrl":  "https://ev.or.kr/",
+    "asOf":  "2026-12-22T00:00:00Z",
+    "publishedAt":  "2026-12-22T05:37:41Z",
+    "validFrom":  "2026-12-22T00:00:00Z",
+    "validTo":  "2027-01-21T00:00:00Z",
+    "revision":  20261222,
+    "values":  {
+                   "slow":  "292.9",
+                   "fast50":  "324.4",
+                   "fast100":  "347.2"
+               }
+}
