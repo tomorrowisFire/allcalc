@@ -1,0 +1,24 @@
+{
+    "schemaVersion":  1,
+    "datasetId":  "kr-broker",
+    "jurisdiction":  "KR",
+    "currency":  "KRW",
+    "unit":  "KRW+%",
+    "source":  "KR Realty Brokerage Cap",
+    "sourceUrl":  "https://www.law.go.kr/",
+    "asOf":  "2026-12-22T00:00:00Z",
+    "publishedAt":  "2026-12-22T05:37:41Z",
+    "validFrom":  "2026-12-22T00:00:00Z",
+    "validTo":  "2027-01-21T00:00:00Z",
+    "revision":  20261222,
+    "values":  {
+                   "under50m|min":  "0",
+                   "under50m|max":  "50000000",
+                   "under50m|brokerPercent":  "0.6",
+                   "under50m|maxFee":  "250000",
+                   "under200m|min":  "50000000",
+                   "under200m|max":  "200000000",
+                   "under200m|brokerPercent":  "0.5",
+                   "under200m|maxFee":  "800000"
+               }
+}
