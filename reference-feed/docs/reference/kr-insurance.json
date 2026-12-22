@@ -1,0 +1,20 @@
+{
+    "schemaVersion":  1,
+    "datasetId":  "kr-insurance",
+    "jurisdiction":  "KR",
+    "currency":  "KRW",
+    "unit":  "%",
+    "source":  "NHIS Standard Rates",
+    "sourceUrl":  "https://www.nhis.or.kr/",
+    "asOf":  "2026-12-22T00:00:00Z",
+    "publishedAt":  "2026-12-22T05:37:41Z",
+    "validFrom":  "2026-12-22T00:00:00Z",
+    "validTo":  "2027-01-21T00:00:00Z",
+    "revision":  20261222,
+    "values":  {
+                   "nationalPension|employeeRate":  "4.5",
+                   "nationalPension|employerRate":  "4.5",
+                   "healthInsurance|employeeRate":  "3.545",
+                   "healthInsurance|employerRate":  "3.545"
+               }
+}
