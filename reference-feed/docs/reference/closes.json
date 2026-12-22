@@ -1,0 +1,23 @@
+{
+    "schema":  "allcalc.close.v1",
+    "quotes":  [
+                   {
+                       "market":  "KR",
+                       "symbol":  "005930",
+                       "type":  "STOCK",
+                       "currency":  "KRW",
+                       "date":  "2026-12-21",
+                       "close":  "58000",
+                       "source":  "KRX"
+                   },
+                   {
+                       "market":  "US",
+                       "symbol":  "SPY",
+                       "type":  "ETF",
+                       "currency":  "USD",
+                       "date":  "2026-12-21",
+                       "close":  "590.50",
+                       "source":  "NYSE"
+                   }
+               ]
+}
