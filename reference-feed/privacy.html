@@ -4,1165 +4,715 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="AllCalc 개인정보처리방침 및 Privacy Policy. Learn how AllCalc handles your data, device permissions, and privacy.">
-  <title>개인정보처리방침 | Privacy Policy — AllCalc</title>
-
+  <meta name="description" content="AllCalc 개인정보처리방침 및 Privacy Policy — HAJINA">
+  <title>AllCalc | 개인정보처리방침 · Privacy Policy</title>
   <style>
     :root {
       color-scheme: light dark;
-      --background: #f5f7fb;
+      --bg: #f6f8fb;
       --surface: #ffffff;
-      --text: #1c2638;
-      --muted: #526078;
-      --accent: #2456bd;
-      --accent-hover: #173f94;
-      --accent-soft: #eef4ff;
-      --border: #dfe5ee;
-      --code-bg: #edf1f7;
-      --shadow: 0 4px 24px rgba(25, 40, 70, 0.045);
-      --radius: 18px;
+      --text: #202938;
+      --muted: #526174;
+      --accent: #1756b8;
+      --border: #dce3ec;
+      --highlight: #eef4ff;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #10141c;
-        --surface: #191f2b;
-        --text: #e5eaf3;
-        --muted: #aab7cc;
-        --accent: #96baff;
-        --accent-hover: #c4d8ff;
-        --accent-soft: #1d2d49;
-        --border: #303b4e;
-        --code-bg: #263144;
-        --shadow: none;
-      }
-    }
-
-    *,
-    *::before,
-    *::after {
+    * {
       box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      scroll-padding-top: 24px;
     }
 
     body {
       margin: 0;
-      background: var(--background);
+      background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, "Noto Sans KR", "Apple SD Gothic Neo",
-        "Malgun Gothic", Arial, sans-serif;
+        "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+        Arial, sans-serif;
       font-size: 16px;
       line-height: 1.8;
-      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 32px auto;
+      padding: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1, h2, h3 {
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 5vw, 2.2rem);
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 1.55rem;
+    }
+
+    h3 {
+      margin: 30px 0 10px;
+      font-size: 1.13rem;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    ul {
+      margin: 10px 0;
+      padding-left: 1.4em;
+    }
+
+    li {
+      margin: 7px 0;
     }
 
     a {
       color: var(--accent);
       text-underline-offset: 3px;
-      text-decoration-thickness: 1px;
-      overflow-wrap: anywhere;
     }
 
     a:hover {
-      color: var(--accent-hover);
+      text-decoration-thickness: 2px;
     }
 
     a:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 4px;
-      border-radius: 4px;
-    }
-
-    .container {
-      width: min(100% - 32px, 820px);
-      margin-inline: auto;
-    }
-
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding: 30px 0 22px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.45rem;
-      font-weight: 750;
-      letter-spacing: -0.04em;
-    }
-
-    .brand-icon {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      align-items: center;
-      justify-items: center;
-      width: 40px;
-      height: 40px;
-      padding: 4px;
-      border-radius: 12px;
-      background: #2456bd;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: 0;
-    }
-
-    .language-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-    }
-
-    .language-nav a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 6px 14px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 8px;
-    }
-
-    .language-nav a:hover,
-    .language-nav a:focus-visible {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .policy {
-      margin-bottom: 28px;
-      padding: clamp(22px, 5vw, 48px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      scroll-margin-top: 16px;
-    }
-
-    .policy:lang(ko) {
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-    }
-
-    .policy-header {
-      margin-bottom: 28px;
-    }
-
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    h1,
-    h2,
-    h3 {
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(1.8rem, 5vw, 2.35rem);
-      letter-spacing: -0.045em;
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.22rem;
-      letter-spacing: -0.025em;
-    }
-
-    h3 {
-      margin: 24px 0 8px;
-      font-size: 1.02rem;
-      letter-spacing: -0.015em;
-    }
-
-    p {
-      margin: 0 0 14px;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    .metadata {
-      display: flex;
-      flex-wrap: wrap;
-      column-gap: 18px;
-      row-gap: 4px;
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .language-link {
-      display: inline-block;
-      padding-block: 5px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .summary {
-      margin: 24px 0 0;
-      padding: 18px 20px;
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 0 12px 12px 0;
-    }
-
-    .summary strong {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--accent);
-    }
-
-    .policy-section {
-      margin-top: 30px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-
-    ul {
-      margin: 12px 0 16px;
-      padding-left: 1.4em;
-    }
-
-    li {
-      margin-bottom: 8px;
-      padding-left: 3px;
-    }
-
-    li:last-child {
-      margin-bottom: 0;
-    }
-
-    li::marker {
-      color: var(--accent);
     }
 
     code {
-      padding: 0.18em 0.43em;
-      background: var(--code-bg);
-      border-radius: 5px;
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Consolas,
-        "Liberation Mono", monospace;
-      font-size: 0.84em;
-      font-weight: 500;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--highlight);
+      font-family: ui-monospace, monospace;
+      font-size: 0.88em;
     }
 
-    .permissions {
+    .meta {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-top: 20px;
     }
 
-    .permissions code {
-      display: inline-block;
-      max-width: 100%;
-    }
-
-    .note {
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .contact {
-      margin: 16px 0 0;
-      padding: 18px 20px;
+    nav a {
+      padding: 7px 18px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .contact dt {
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 0.85rem;
+      border-radius: 8px;
+      background: var(--highlight);
       font-weight: 600;
+      text-decoration: none;
     }
 
-    .contact dt:first-child {
-      margin-top: 0;
+    article {
+      padding-top: 32px;
+      scroll-margin-top: 16px;
     }
 
-    .contact dd {
-      margin: 3px 0 0;
-      overflow-wrap: anywhere;
+    article + article {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
     }
 
-    .policy-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 32px;
+    .notice {
+      margin: 18px 0;
+      padding: 14px 18px;
+      background: var(--highlight);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+    }
+
+    address {
+      font-style: normal;
+    }
+
+    footer {
+      margin-top: 36px;
       padding-top: 20px;
       border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-
-    .site-footer {
-      padding: 4px 0 36px;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       text-align: center;
     }
 
-    @media (max-width: 480px) {
-      .container {
-        width: calc(100% - 24px);
+    @media (max-width: 640px) {
+      main {
+        margin: 0;
+        padding: 24px 19px;
+        border: 0;
+        border-radius: 0;
       }
 
-      .site-header {
-        padding: 20px 2px 16px;
-      }
-
-      .brand {
-        font-size: 1.3rem;
-      }
-
-      .brand-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 14px;
-      }
-
-      .language-nav a {
-        padding-inline: 11px;
-      }
-
-      .policy {
-        padding: 22px 18px;
-        border-radius: 15px;
-      }
-
-      .summary,
-      .contact {
-        padding: 16px;
-      }
-
-      .metadata {
-        flex-direction: column;
-      }
-
-      .policy-section {
+      h3 {
         margin-top: 26px;
-        padding-top: 24px;
       }
+    }
 
-      h2 {
-        font-size: 1.13rem;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101318;
+        --surface: #191e26;
+        --text: #e5eaf1;
+        --muted: #b2bdce;
+        --accent: #91bdff;
+        --border: #343d4b;
+        --highlight: #222f43;
       }
     }
 
     @media print {
-      :root {
-        --background: #ffffff;
-        --surface: #ffffff;
-        --text: #000000;
-        --muted: #333333;
-        --accent: #163e82;
-        --accent-soft: #f3f5f8;
-        --border: #cccccc;
-        --code-bg: #f2f2f2;
-        --shadow: none;
+      body, main {
+        background: #fff;
+        color: #000;
       }
 
-      body {
-        font-size: 11pt;
+      main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
       }
 
-      .container {
-        width: 100%;
-      }
-
-      .language-nav,
-      .language-link,
-      .policy-footer {
+      nav, footer {
         display: none;
       }
 
-      .policy {
-        padding: 0;
-        border: 0;
-        box-shadow: none;
-      }
-
-      .policy + .policy {
-        break-before: page;
-      }
-
-      h1,
-      h2,
-      h3 {
+      h2, h3 {
         break-after: avoid;
-      }
-
-      .summary,
-      .contact {
-        break-inside: avoid;
       }
     }
   </style>
 </head>
-
-<body id="top">
-  <div class="container">
-
-    <header class="site-header">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <span>+</span>
-          <span>−</span>
-          <span>×</span>
-          <span>÷</span>
-        </span>
-        <span>AllCalc</span>
+<body>
+  <main id="top">
+    <header>
+      <h1>AllCalc</h1>
+      <p><strong>개인정보처리방침 · Privacy Policy</strong></p>
+      <div class="meta">
+        <div>개발자 / Developer: HAJINA</div>
+        <div>패키지명 / Package: <code>com.allcalc.app</code></div>
+        <div>버전 / Version: 1.0 (Banner Ads)</div>
+        <div>
+          시행일 / Effective Date:
+          <time datetime="2026-12-31">2026-12-31</time>
+        </div>
       </div>
-
-      <nav class="language-nav" aria-label="언어 선택 / Language selection">
+      <nav aria-label="언어 선택 / Language selection">
         <a href="#ko" lang="ko" hreflang="ko">한국어</a>
         <a href="#en" lang="en" hreflang="en">English</a>
       </nav>
     </header>
 
-    <main>
+    <article id="ko" lang="ko" aria-labelledby="ko-title">
+      <h2 id="ko-title">개인정보처리방침</h2>
 
-      <!-- Korean -->
-      <article class="policy" id="ko" lang="ko" aria-labelledby="ko-title">
+      <p>
+        HAJINA(이하 “개발자”)는 AllCalc(이하 “앱”) 사용자의
+        개인정보를 중요하게 생각합니다. 본 개인정보처리방침은
+        앱에서 처리하는 정보, 처리 목적, 외부 서비스 이용 및
+        사용자가 행사할 수 있는 선택권에 대해 설명합니다.
+      </p>
 
-        <header class="policy-header">
-          <p class="eyebrow">AllCalc · Privacy</p>
-          <h1 id="ko-title">개인정보처리방침</h1>
+      <div class="notice">
+        <strong>핵심 안내:</strong>
+        AllCalc의 1,403개 계산기는 사용자 기기에서 계산을 수행합니다.
+        계산 기록, 저장 항목 및 즐겨찾기는 기기에만 저장됩니다.
+        다만 광고 제공 및 선택적 외부 참고 데이터 조회 등의 기능은
+        네트워크와 외부 서비스를 이용할 수 있습니다.
+      </div>
 
-          <div class="metadata">
-            <span>시행일: <time datetime="2026-12-31">2026년 12월 31일</time></span>
-            <span>적용 버전: Android v1.0</span>
-          </div>
+      <h3>1. 기기 내 데이터 처리 및 보관</h3>
+      <p>
+        계산 기능 및 사용자 편의를 위해 다음 정보가 사용자 기기에
+        로컬로 저장될 수 있습니다.
+      </p>
+      <ul>
+        <li>계산 기록</li>
+        <li>사용자가 저장한 항목</li>
+        <li>즐겨찾기</li>
+      </ul>
+      <p>
+        위 정보는 개발자의 서버로 전송되거나 개발자에 의해
+        원격으로 보관되지 않습니다. 앱은
+        <code>android:allowBackup="false"</code>로 설정되어
+        Android 앱 데이터 백업을 비활성화합니다.
+      </p>
+      <p>
+        사용자는 앱 내에서 언제든지 해당 데이터를 삭제할 수 있습니다.
+        또한 Android 설정에서 앱 저장공간을 초기화하거나 앱을
+        삭제하여 기기에 저장된 앱 데이터를 제거할 수 있습니다.
+      </p>
 
-          <a class="language-link" href="#en" lang="en" hreflang="en">
-            Read in English ↓
+      <h3>2. 광고 및 Google AdMob</h3>
+      <p>
+        AllCalc는 Google Mobile Ads SDK
+        (<code>com.google.android.gms.ads</code>)를 사용하여
+        화면 하단에 Google AdMob 배너 광고를 표시합니다.
+      </p>
+      <p>
+        Google AdMob은 광고 제공, 광고 성과 측정, 부정행위 방지 및
+        서비스 안정성 유지를 위해 다음 정보를 수집하거나 처리할 수
+        있습니다.
+      </p>
+      <ul>
+        <li>광고 ID(Advertising ID) 등의 기기 식별자</li>
+        <li>IP 주소 및 이를 기반으로 추정한 대략적인 위치</li>
+        <li>광고 노출, 클릭 등 광고 상호작용 정보</li>
+        <li>오류, 성능 및 기타 진단 정보</li>
+      </ul>
+      <p>
+        앱은 Google UMP(User Messaging Platform)를 사용하여
+        관련 법률 및 지역별 요건에 따라 광고 관련 개인정보 처리에
+        대한 동의와 선택을 관리합니다. 광고의 유형 및 정보 처리
+        방식은 사용자의 선택, 지역 및 적용되는 요구사항에 따라
+        달라질 수 있습니다.
+      </p>
+      <p>
+        Google의 데이터 처리 및 보관 방식은 Google의
+        개인정보처리방침에 따릅니다. 사용자는 다음 페이지에서
+        자세한 내용을 확인하고 광고 관련 설정을 관리할 수 있습니다.
+      </p>
+      <ul>
+        <li>
+          <a href="https://policies.google.com/privacy">
+            Google 개인정보처리방침
           </a>
-
-          <div class="summary">
-            <strong>개인정보 보호 요약</strong>
-            <p>
-              AllCalc의 1,403개 계산기는 사용자의 기기에서 실행됩니다.
-              계산 기록, 저장 항목 및 즐겨찾기는 기기에만 저장됩니다.
-              AllCalc는 소음 측정용 오디오와 위치 좌표를 저장하거나
-              외부로 전송하지 않습니다. v1.0에는 광고, 분석 및 추적 SDK,
-              인앱 결제 기능이 포함되어 있지 않습니다.
-            </p>
-          </div>
-        </header>
-
-        <section class="policy-section">
-          <h2>1. 개요</h2>
-          <p>
-            본 개인정보처리방침은 Android 앱
-            <strong>AllCalc</strong> (<code>com.allcalc.app</code>)의
-            개인정보 처리 방식과 기기 권한의 사용 목적을 설명합니다.
-          </p>
-          <p>
-            AllCalc는 계산 기능을 기기 내에서 처리하도록 설계되었습니다.
-            일부 선택 기능은 사용자가 직접 실행한 경우에만 기기 권한,
-            Android 시스템 서비스 또는 인터넷 연결을 사용합니다.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>2. 기기 내 데이터 저장 및 삭제</h2>
-          <p>
-            AllCalc에서 제공하는 1,403개 계산기의 계산 처리는
-            사용자의 기기에서 이루어집니다.
-            다음 데이터는 사용자의 기기에만 저장됩니다.
-          </p>
-
-          <ul>
-            <li>계산 기록</li>
-            <li>사용자가 저장한 항목</li>
-            <li>즐겨찾기</li>
-          </ul>
-
-          <p>
-            이러한 데이터는 AllCalc의 외부 서버로 전송되거나
-            클라우드에 동기화되지 않습니다.
-            사용자는 언제든지 앱 내에서 해당 데이터를 삭제할 수 있습니다.
-          </p>
-          <p>
-            AllCalc는 Android의 앱 데이터 백업 설정을
-            <code>android:allowBackup="false"</code>로 지정하여
-            자동 백업을 비활성화합니다.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>3. 기기 권한 및 사용 목적</h2>
-          <p>
-            AllCalc는 아래에 설명된 특정 기능을 제공하기 위해
-            필요한 권한을 사용합니다.
-          </p>
-
-          <h3>3.1 마이크 — 소음 측정기</h3>
-
-          <div class="permissions">
-            <code>RECORD_AUDIO</code>
-          </div>
-
-          <p>
-            AllCalc는 사용자가 소음 측정기 계산기를 열었을 때에만
-            해당 기능을 위해 마이크 권한을 사용합니다.
-            마이크로 입력되는 소리는 주변 소음 수준을 데시벨(dB)로
-            추정하기 위해 기기 내에서 실시간으로 분석됩니다.
-          </p>
-
-          <ul>
-            <li>오디오를 녹음하지 않습니다.</li>
-            <li>오디오 파일이나 음성 데이터를 저장하지 않습니다.</li>
-            <li>오디오를 외부 서버 또는 제3자에게 전송하지 않습니다.</li>
-          </ul>
-
-          <h3>3.2 위치 — GPS, 고도, 속도 및 태양 관련 계산기</h3>
-
-          <div class="permissions">
-            <code>ACCESS_COARSE_LOCATION</code>
-            <code>ACCESS_FINE_LOCATION</code>
-          </div>
-
-          <p>
-            AllCalc는 사용자가 GPS, 고도, 속도 또는 태양 관련 계산기의
-            위치 기반 기능을 직접 실행하는 경우에만 대략적인 위치 또는
-            정확한 위치에 접근합니다.
-          </p>
-
-          <ul>
-            <li>위치 좌표는 해당 계산을 위해 기기 내에서만 처리됩니다.</li>
-            <li>AllCalc는 위치 좌표나 위치 이동 기록을 저장하지 않습니다.</li>
-            <li>AllCalc는 위치 좌표를 외부 서버 또는 제3자에게 전송하지 않습니다.</li>
-            <li>백그라운드에서 사용자의 위치를 추적하지 않습니다.</li>
-          </ul>
-
-          <h3>3.3 인터넷 — 선택적 환율 조회 및 외부 링크</h3>
-
-          <div class="permissions">
-            <code>INTERNET</code>
-          </div>
-
-          <p>
-            AllCalc가 인터넷 연결을 사용하는 목적은 다음과 같습니다.
-          </p>
-
-          <ul>
-            <li>사용자가 직접 요청한 경우 공개 환율 정보 조회</li>
-            <li>개인정보처리방침 등 사용자가 선택한 외부 링크 열기</li>
-          </ul>
-
-          <p>
-            일반적인 계산 기능은 인터넷 연결 없이 사용할 수 있습니다.
-            인터넷 권한은 광고, 사용자 추적 또는 계산 기록 전송에
-            사용되지 않습니다.
-          </p>
-
-          <h3>3.4 권한 관리</h3>
-          <p>
-            사용자는 Android의 설정 &gt; 앱 &gt; AllCalc &gt; 권한에서
-            마이크 및 위치 권한을 허용하거나 철회할 수 있습니다.
-            기기 및 Android 버전에 따라 메뉴 이름은 다를 수 있습니다.
-            권한을 거부하면 해당 권한이 필요한 기능은 제한될 수 있으나,
-            관련 없는 계산 기능은 계속 사용할 수 있습니다.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>4. 음성 검색 및 음성 읽기(TTS)</h2>
-
-          <p>
-            AllCalc의 음성 검색 기능은 Android 시스템의 음성 인식 서비스를
-            사용하며, 음성 읽기 기능은 Android의 텍스트 음성 변환
-            (Text-to-Speech, TTS) 서비스를 사용합니다.
-          </p>
-
-          <p>
-            <strong>AllCalc 자체는 사용자의 음성을 녹음하거나 저장하지 않습니다.</strong>
-          </p>
-
-          <p>
-            음성 인식 및 음성 합성 처리는 사용자의 기기에 설정된
-            Android 시스템 서비스 또는 해당 서비스 제공업체에 의해
-            수행됩니다. 서비스 제공업체, 기기 설정 및 설치된 음성 엔진에
-            따라 음성 또는 텍스트 데이터가 기기 내에서 처리되거나
-            인터넷을 통해 처리될 수 있습니다.
-          </p>
-
-          <p class="note">
-            이러한 시스템 서비스의 데이터 처리에는 해당 서비스 제공업체의
-            개인정보처리방침 및 사용자의 기기 설정이 적용됩니다.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>5. 외부 서비스 및 데이터 공유</h2>
-
-          <p>
-            AllCalc는 사용자의 개인정보를 판매하지 않으며,
-            광고 또는 마케팅 목적으로 개인정보를 제3자와 공유하지 않습니다.
-          </p>
-
-          <p>
-            사용자가 선택적으로 공개 환율 정보를 조회하거나 외부 링크를
-            열면 해당 서비스 또는 웹사이트와 네트워크 통신이 이루어질 수
-            있습니다. 이 과정에서 외부 서비스는 인터넷 통신에 필요한
-            IP 주소 등의 기술적 정보를 수신할 수 있습니다.
-          </p>
-
-          <p>
-            외부 웹사이트 및 서비스의 데이터 처리에는 각 제공업체의
-            개인정보처리방침이 적용됩니다.
-            AllCalc는 이러한 외부 서비스의 개인정보 처리 방식을
-            통제하지 않습니다.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>6. 광고, 분석, 추적 및 결제</h2>
-
-          <p>
-            AllCalc v1.0은 수익화 기능이 포함되지 않은 버전입니다.
-          </p>
-
-          <ul>
-            <li>광고를 표시하지 않습니다.</li>
-            <li>광고 SDK를 포함하지 않습니다.</li>
-            <li>분석 또는 사용자 추적 SDK를 포함하지 않습니다.</li>
-            <li>Android 광고 ID(<code>AD_ID</code>)를 사용하지 않습니다.</li>
-            <li>인앱 결제 기능을 포함하지 않습니다.</li>
-          </ul>
-        </section>
-
-        <section class="policy-section">
-          <h2>7. 데이터 보관 및 보안</h2>
-
-          <p>
-            계산 기록, 저장 항목 및 즐겨찾기는 사용자가 삭제하기 전까지
-            기기 내 앱 저장 공간에 보관됩니다.
-            사용자는 앱 내 삭제 기능을 이용하거나 Android 설정에서
-            앱 데이터를 삭제하여 해당 정보를 제거할 수 있습니다.
-          </p>
-
-          <p>
-            소음 측정에 사용되는 오디오와 위치 기반 계산에 사용되는
-            위치 좌표는 AllCalc에 저장되지 않으므로 별도의 보관 기간이
-            없습니다.
-          </p>
-
-          <p>
-            기기에 저장된 데이터의 보호를 위해 화면 잠금 등 기기의
-            보안 기능을 사용하고 운영체제를 최신 상태로 유지할 것을
-            권장합니다.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>8. 의료·금융·세금 관련 면책 안내</h2>
-
-          <p>
-            AllCalc에서 제공하는 의료, 건강, 금융, 투자 및 세금 관련
-            계산 결과는 <strong>일반적인 정보 및 참고 목적으로만</strong>
-            제공됩니다.
-          </p>
-
-          <ul>
-            <li>
-              의료 및 건강 관련 계산 결과는 전문적인 의학적 진단,
-              치료 또는 의료 상담을 대체하지 않습니다.
-            </li>
-            <li>
-              금융 및 투자 관련 계산 결과는 금융 자문이나
-              투자 권유에 해당하지 않습니다.
-            </li>
-            <li>
-              세금 관련 계산 결과는 전문적인 세무 또는 법률 자문을
-              대체하지 않습니다.
-            </li>
-          </ul>
-
-          <p>
-            실제 결과는 개인의 상황, 입력값, 적용 기준, 환율 및
-            관련 법령의 변경 등에 따라 달라질 수 있습니다.
-            중요한 결정을 내리기 전에 관련 분야의 자격을 갖춘
-            전문가 또는 공식 자료를 통해 확인하시기 바랍니다.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>9. 아동의 개인정보 보호</h2>
-
-          <p>
-            AllCalc는 아동의 개인정보를 의도적으로 수집하거나
-            저장하지 않습니다.
-            아동을 포함한 모든 사용자에게 본 방침에서 설명한 동일한
-            기기 내 데이터 처리 원칙이 적용됩니다.
-          </p>
-
-          <p>
-            부모 또는 법정대리인이 아동의 개인정보 처리와 관련하여
-            우려 사항이 있는 경우 아래 연락처로 문의해 주시기 바랍니다.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>10. 개인정보처리방침의 변경</h2>
-
-          <p>
-            앱 기능, 개인정보 처리 방식 또는 관련 법령의 변경에 따라
-            본 개인정보처리방침이 개정될 수 있습니다.
-            변경 사항이 있는 경우 이 페이지에 개정된 방침을 게시하고
-            시행일을 업데이트합니다.
-          </p>
-
-          <p>
-            중대한 변경이 있는 경우 관련 법령에서 요구하는 방식으로
-            추가 안내를 제공합니다.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>11. 문의처</h2>
-
-          <p>
-            본 개인정보처리방침 또는 AllCalc의 개인정보 처리와 관련하여
-            문의 사항이나 요청이 있으시면 아래 연락처로 문의해 주세요.
-          </p>
-
-          <dl class="contact">
-            <dt>앱 이름</dt>
-            <dd>AllCalc</dd>
-
-            <dt>Android 패키지 이름</dt>
-            <dd><code>com.allcalc.app</code></dd>
-
-            <dt>개발자 이메일</dt>
-            <dd>
-              <a href="mailto:support@allcalc.app">support@allcalc.app</a>
-            </dd>
-
-            <dt>GitHub</dt>
-            <dd>
-              <a href="https://github.com/tomorrowisFire/allcalc"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                https://github.com/tomorrowisFire/allcalc
-              </a>
-            </dd>
-          </dl>
-        </section>
-
-        <footer class="policy-footer">
-          <a href="#top">↑ 맨 위로</a>
-          <a href="#en" lang="en" hreflang="en">English version ↓</a>
-        </footer>
-
-      </article>
-
-      <!-- English -->
-      <article class="policy" id="en" lang="en" aria-labelledby="en-title">
-
-        <header class="policy-header">
-          <p class="eyebrow">AllCalc · Privacy</p>
-          <h1 id="en-title">Privacy Policy</h1>
-
-          <div class="metadata">
-            <span>Effective date: <time datetime="2026-12-31">December 31, 2026</time></span>
-            <span>Applicable version: Android v1.0</span>
-          </div>
-
-          <a class="language-link" href="#ko" lang="ko" hreflang="ko">
-            한국어로 보기 ↑
+        </li>
+        <li>
+          <a href="https://adssettings.google.com">
+            Google 광고 설정
           </a>
+        </li>
+      </ul>
+      <p>
+        사용자는 지원되는 기기에서 Android의 개인정보 보호 또는
+        광고 설정을 통해 광고 ID를 재설정하거나 삭제할 수도 있습니다.
+      </p>
 
-          <div class="summary">
-            <strong>Your privacy at a glance</strong>
-            <p>
-              AllCalc's 1,403 calculators run locally on your device.
-              Calculation history, saved items, and favorites are stored
-              only on your device. AllCalc never stores or transmits
-              Noise Meter audio or location coordinates. Version 1.0
-              contains no ads, analytics or tracking SDKs, or in-app
-              billing.
-            </p>
-          </div>
-        </header>
+      <h3>3. 선택적 인앱 구매</h3>
+      <p>
+        인앱 구매 기능이 활성화된 경우, 사용자는 Google Play
+        결제 시스템을 통해 일회성 광고 제거 상품
+        (<code>remove_ads_lifetime</code>)을 구매할 수 있습니다.
+      </p>
+      <p>
+        결제는 Google Play에서 처리하며, 개발자는 사용자의
+        신용카드 번호 등 결제 수단의 전체 정보를 직접 수집하거나
+        저장하지 않습니다. 앱은 구매 확인 및 광고 제거 기능 제공을
+        위해 구매 상태, 상품 식별자 및 구매 토큰과 같은 구매 관련
+        정보를 처리할 수 있습니다.
+      </p>
 
-        <section class="policy-section">
-          <h2>1. Overview</h2>
+      <h3>4. 선택적 외부 참고 데이터</h3>
+      <p>
+        일부 계산기는 최신 참고 정보를 제공하기 위해 다음 외부
+        서비스에서 공개 데이터를 가져올 수 있습니다.
+      </p>
+      <ul>
+        <li>Frankfurter: 공개 환율 데이터</li>
+        <li>Upbit 및 Binance: 공개 암호화폐 시세</li>
+        <li>
+          일일 정적 참고 데이터(JSON):
+          <a href="https://tomorrowisfire.github.io/allcalc/reference/">
+            AllCalc Reference Data
+          </a>
+        </li>
+      </ul>
+      <p>
+        앱은 이러한 참고 데이터 요청에 사용자의 개인정보,
+        계산 기록, 저장 항목, 즐겨찾기, 마이크 입력 또는 GPS 위치
+        정보를 포함하여 전송하지 않습니다.
+      </p>
+      <p>
+        다만 일반적인 인터넷 통신의 특성상 외부 서비스 제공자는
+        요청 처리 과정에서 IP 주소, 요청 시각 등 기본적인 네트워크
+        정보를 수신하거나 기록할 수 있습니다.
+      </p>
 
-          <p>
-            This Privacy Policy explains how the Android application
-            <strong>AllCalc</strong> (<code>com.allcalc.app</code>)
-            handles information and uses device permissions.
-          </p>
+      <h3>5. 기기 권한 및 시스템 서비스</h3>
 
-          <p>
-            AllCalc is designed to perform calculations locally on your
-            device. Certain optional features use device permissions,
-            Android system services, or an internet connection only when
-            you choose to use those features.
-          </p>
-        </section>
+      <p><strong>마이크 — <code>RECORD_AUDIO</code></strong></p>
+      <p>
+        마이크 권한은 소음 측정기 계산기에서만 사용됩니다.
+        소리 신호는 소음 수준을 계산하기 위해 기기 내에서
+        실시간으로 분석됩니다. 앱은 해당 오디오를 녹음 파일로
+        만들거나 저장하거나 외부로 전송하지 않습니다.
+      </p>
 
-        <section class="policy-section">
-          <h2>2. Local Data Storage and Deletion</h2>
+      <p>
+        <strong>위치 — <code>ACCESS_COARSE_LOCATION</code> /
+        <code>ACCESS_FINE_LOCATION</code></strong>
+      </p>
+      <p>
+        위치 권한은 사용자가 GPS, 고도, 속도 또는 태양 관련
+        계산기를 열어 사용하는 경우에만 이용됩니다.
+        위치 정보는 해당 계산을 위해 기기 내에서 처리되며,
+        개발자는 이를 저장하거나 외부로 전송하지 않습니다.
+      </p>
+      <p>
+        이러한 위치 권한의 사용은 광고 서비스가 IP 주소를 통해
+        추정할 수 있는 대략적인 위치 정보 처리와는 별개입니다.
+      </p>
 
-          <p>
-            All 1,403 calculators provided by AllCalc perform their
-            calculations on your device. The following data is stored
-            only on your device:
-          </p>
+      <p><strong>음성 검색 및 텍스트 음성 변환(TTS)</strong></p>
+      <p>
+        시스템 음성 검색과 텍스트 음성 변환은 Android의 음성 인식
+        및 TTS 서비스에서 처리합니다. 선택된 시스템 서비스와
+        기기 설정에 따라 음성 또는 텍스트가 외부 서버에서 처리될
+        수 있으며, 해당 서비스 제공자의 개인정보처리방침이 적용됩니다.
+      </p>
 
-          <ul>
-            <li>Calculation history</li>
-            <li>Items you choose to save</li>
-            <li>Favorites</li>
-          </ul>
+      <p><strong>권한 관리</strong></p>
+      <p>
+        사용자는 Android 설정에서 언제든지 마이크 및 위치 권한을
+        거부하거나 철회할 수 있습니다. 권한을 허용하지 않으면 해당
+        권한이 필요한 일부 기능의 사용이 제한될 수 있습니다.
+      </p>
 
-          <p>
-            This data is not transmitted to AllCalc servers or
-            synchronized with cloud storage. You can clear it at any
-            time using the deletion options within the app.
-          </p>
+      <h3>6. 개인정보의 제공 및 보관</h3>
+      <p>
+        개발자는 사용자의 개인정보를 판매하지 않습니다.
+        기기에만 저장되는 계산 기록, 저장 항목 및 즐겨찾기는
+        사용자가 삭제하거나 앱 데이터를 제거할 때까지 기기에
+        보관될 수 있습니다.
+      </p>
+      <p>
+        광고, 결제, 외부 참고 데이터 및 시스템 음성 서비스와
+        관련하여 외부 서비스 제공자가 처리하는 정보에는 각 제공자의
+        개인정보처리방침 및 데이터 보관 기준이 적용됩니다.
+      </p>
 
-          <p>
-            AllCalc disables Android automatic app data backup by
-            setting <code>android:allowBackup="false"</code>.
-          </p>
-        </section>
+      <h3>7. 아동의 개인정보 보호</h3>
+      <p>
+        AllCalc는 만 13세 이상 사용자를 대상으로 하며,
+        만 13세 미만의 아동을 대상으로 하지 않습니다.
+        개발자는 만 13세 미만 아동의 개인정보를 고의로
+        수집하지 않습니다.
+      </p>
+      <p>
+        보호자가 아동의 개인정보가 부적절하게 처리되었다고
+        판단하는 경우 아래 연락처로 문의해 주시기 바랍니다.
+        확인 후 필요한 조치를 취하겠습니다.
+      </p>
 
-        <section class="policy-section">
-          <h2>3. Device Permissions and Their Purposes</h2>
+      <h3>8. 의료·금융·세금 관련 면책 안내</h3>
+      <p>
+        앱에서 제공하는 의료, 건강, 금융, 투자 및 세금 관련
+        계산 결과와 참고 정보는 일반적인 정보 제공 및 참고
+        목적으로만 제공됩니다.
+      </p>
+      <p>
+        이러한 정보는 전문적인 의료 진단이나 치료, 금융·투자
+        자문 또는 세무·법률 자문을 대체하지 않습니다.
+        계산 결과 및 외부 참고 데이터의 정확성, 완전성 또는
+        최신성이 항상 보장되는 것은 아니므로 중요한 결정을
+        내리기 전에 해당 분야의 자격을 갖춘 전문가 및 공식
+        자료를 확인하시기 바랍니다.
+      </p>
 
-          <p>
-            AllCalc uses the following permissions to provide specific
-            features, as described below.
-          </p>
+      <h3>9. 개인정보처리방침 변경</h3>
+      <p>
+        앱 기능, 외부 서비스 또는 관련 법령의 변경에 따라
+        본 개인정보처리방침이 수정될 수 있습니다.
+        변경 사항은 이 페이지에 게시하며 시행일을 갱신합니다.
+        관련 법률에서 요구하는 경우 추가 안내 또는 동의 절차를
+        제공합니다.
+      </p>
 
-          <h3>3.1 Microphone — Noise Meter</h3>
+      <h3>10. 문의처</h3>
+      <p>
+        본 개인정보처리방침 또는 개인정보 처리와 관련된 문의나
+        요청은 아래 연락처로 보내주시기 바랍니다.
+      </p>
+      <address>
+        <strong>개발자:</strong> HAJINA<br>
+        <strong>앱 이름:</strong> AllCalc<br>
+        <strong>이메일:</strong>
+        <a href="mailto:loveyoyo8639@gmail.com">loveyoyo8639@gmail.com</a><br>
+        <strong>GitHub:</strong>
+        <a href="https://github.com/tomorrowisFire/allcalc">
+          github.com/tomorrowisFire/allcalc
+        </a>
+      </address>
+      <p class="meta">
+        시행일: <time datetime="2026-12-31">2026년 12월 31일</time>
+      </p>
+    </article>
 
-          <div class="permissions">
-            <code>RECORD_AUDIO</code>
-          </div>
+    <article id="en" lang="en" aria-labelledby="en-title">
+      <h2 id="en-title">Privacy Policy</h2>
 
-          <p>
-            AllCalc uses this microphone permission only when you
-            open the Noise Meter calculator. Microphone input is
-            analyzed locally and in real time to estimate ambient
-            sound levels in decibels (dB).
-          </p>
+      <p>
+        HAJINA (“the Developer,” “we,” or “us”) respects the privacy
+        of users of AllCalc (“the App”). This Privacy Policy explains
+        what information is processed, why it is processed, which
+        third-party services are used, and the choices available to you.
+      </p>
 
-          <ul>
-            <li>Audio is never recorded.</li>
-            <li>No audio files or voice data are saved.</li>
-            <li>Audio is never transmitted to external servers or third parties.</li>
-          </ul>
+      <div class="notice">
+        <strong>At a glance:</strong>
+        AllCalc’s 1,403 calculators perform calculations locally on
+        your device. Calculation history, saved items, and favorites
+        are stored only on your device. Advertising and optional
+        external reference data features may use network connections
+        and third-party services.
+      </div>
 
-          <h3>3.2 Location — GPS, Altitude, Speed, and Sun Calculators</h3>
+      <h3>1. On-Device Data Processing and Storage</h3>
+      <p>
+        The following information may be stored locally on your
+        device to support calculator functionality and convenience:
+      </p>
+      <ul>
+        <li>Calculation history</li>
+        <li>Items you choose to save</li>
+        <li>Favorites</li>
+      </ul>
+      <p>
+        This information is not transmitted to or remotely stored
+        on the Developer’s servers. The App is configured with
+        <code>android:allowBackup="false"</code> to disable Android
+        app data backup.
+      </p>
+      <p>
+        You can delete this information at any time within the App.
+        You can also remove locally stored app data by clearing the
+        App’s storage in Android settings or uninstalling the App.
+      </p>
 
-          <div class="permissions">
-            <code>ACCESS_COARSE_LOCATION</code>
-            <code>ACCESS_FINE_LOCATION</code>
-          </div>
+      <h3>2. Advertising and Google AdMob</h3>
+      <p>
+        AllCalc uses the Google Mobile Ads SDK
+        (<code>com.google.android.gms.ads</code>) to display Google
+        AdMob banner advertisements at the bottom of the screen.
+      </p>
+      <p>
+        Google AdMob may collect or process the following information
+        to serve advertisements, measure advertising performance,
+        prevent fraud, and maintain service reliability:
+      </p>
+      <ul>
+        <li>Device identifiers, such as the Advertising ID</li>
+        <li>IP address and approximate location inferred from it</li>
+        <li>Ad interaction information, such as impressions and clicks</li>
+        <li>Error reports, performance information, and other diagnostics</li>
+      </ul>
+      <p>
+        The App uses Google’s User Messaging Platform (UMP) to manage
+        advertising-related privacy choices and consent in accordance
+        with applicable laws and regional requirements. The types of
+        advertisements displayed and how information is processed may
+        vary depending on your choices, location, and applicable
+        requirements.
+      </p>
+      <p>
+        Google’s processing and retention of information are governed
+        by its privacy policy. You can learn more about Google’s
+        practices and manage your advertising preferences using the
+        following links:
+      </p>
+      <ul>
+        <li>
+          <a href="https://policies.google.com/privacy">
+            Google Privacy Policy
+          </a>
+        </li>
+        <li>
+          <a href="https://adssettings.google.com">
+            Google Ad Settings
+          </a>
+        </li>
+      </ul>
+      <p>
+        On supported devices, you may also reset or delete your
+        Advertising ID through Android’s privacy or advertising settings.
+      </p>
 
-          <p>
-            AllCalc accesses approximate or precise location only when
-            you explicitly activate a location-based feature in the
-            GPS, altitude, speed, or sun calculators.
-          </p>
+      <h3>3. Optional In-App Purchase</h3>
+      <p>
+        If the in-app purchase feature is enabled, you may purchase
+        a one-time lifetime ad removal product
+        (<code>remove_ads_lifetime</code>) through Google Play Billing.
+      </p>
+      <p>
+        Payments are processed by Google Play. The Developer does not
+        directly collect or store your full payment credentials, such
+        as credit card numbers. The App may process purchase-related
+        information, including purchase status, product identifiers,
+        and purchase tokens, to verify purchases and provide the
+        ad removal entitlement.
+      </p>
 
-          <ul>
-            <li>
-              Location coordinates are processed locally on your device
-              solely for the requested calculation.
-            </li>
-            <li>
-              AllCalc never stores location coordinates or location history.
-            </li>
-            <li>
-              AllCalc never transmits location coordinates to external
-              servers or third parties.
-            </li>
-            <li>
-              AllCalc does not track your location in the background.
-            </li>
-          </ul>
+      <h3>4. Optional External Reference Data</h3>
+      <p>
+        Some calculators may retrieve publicly available information
+        from the following external services to provide updated
+        reference data:
+      </p>
+      <ul>
+        <li>Frankfurter: public currency exchange rates</li>
+        <li>Upbit and Binance: public cryptocurrency market quotes</li>
+        <li>
+          Daily static reference data (JSON):
+          <a href="https://tomorrowisfire.github.io/allcalc/reference/">
+            AllCalc Reference Data
+          </a>
+        </li>
+      </ul>
+      <p>
+        The App does not include personal data, calculation history,
+        saved items, favorites, microphone input, or GPS location
+        information in these reference data requests.
+      </p>
+      <p>
+        However, as with ordinary internet connections, external
+        service providers may receive or log basic network information,
+        such as your IP address and request timestamp, when processing
+        requests.
+      </p>
 
-          <h3>3.3 Internet — Optional Exchange Rates and External Links</h3>
+      <h3>5. Device Permissions and System Services</h3>
 
-          <div class="permissions">
-            <code>INTERNET</code>
-          </div>
+      <p><strong>Microphone — <code>RECORD_AUDIO</code></strong></p>
+      <p>
+        Microphone permission is used exclusively by the Noise Meter
+        calculator. Audio signals are analyzed in real time on your
+        device to calculate sound levels. The App never records audio
+        to a file, saves audio, or transmits audio outside your device.
+      </p>
 
-          <p>
-            AllCalc uses internet access only for the following purposes:
-          </p>
+      <p>
+        <strong>Location — <code>ACCESS_COARSE_LOCATION</code> /
+        <code>ACCESS_FINE_LOCATION</code></strong>
+      </p>
+      <p>
+        Location permissions are used only when you open and use
+        GPS, altitude, speed, or sun-related calculators. Location
+        information is processed locally on your device for these
+        calculations. The Developer never stores or transmits this
+        location information.
+      </p>
+      <p>
+        This use of device location permissions is separate from
+        approximate location that advertising services may infer
+        from your IP address.
+      </p>
 
-          <ul>
-            <li>
-              Fetching publicly available exchange rates when you
-              explicitly request them.
-            </li>
-            <li>
-              Opening external links you select, such as this Privacy Policy.
-            </li>
-          </ul>
+      <p><strong>System Voice Search and Text-to-Speech (TTS)</strong></p>
+      <p>
+        System voice search and text-to-speech functionality are
+        handled by Android’s speech recognition and TTS services.
+        Depending on your selected system services and device settings,
+        voice or text may be processed by external servers. Such
+        processing is governed by the relevant service provider’s
+        privacy policy.
+      </p>
 
-          <p>
-            Ordinary calculations work without an internet connection.
-            The internet permission is not used for advertising,
-            user tracking, or transmitting calculation history.
-          </p>
+      <p><strong>Managing Permissions</strong></p>
+      <p>
+        You can deny or revoke microphone and location permissions
+        at any time through Android settings. Features that require
+        these permissions may be unavailable or limited if permission
+        is not granted.
+      </p>
 
-          <h3>3.4 Managing Permissions</h3>
+      <h3>6. Information Sharing and Retention</h3>
+      <p>
+        The Developer does not sell your personal information.
+        Calculation history, saved items, and favorites stored locally
+        on your device may remain there until you delete them or
+        remove the App’s data.
+      </p>
+      <p>
+        Information processed by third-party providers in connection
+        with advertising, billing, external reference data, and system
+        speech services is subject to the respective providers’
+        privacy policies and retention practices.
+      </p>
 
-          <p>
-            You can grant or revoke microphone and location permissions
-            through Android Settings &gt; Apps &gt; AllCalc &gt; Permissions.
-            Menu names may vary depending on your device and Android
-            version. Denying a permission may limit the associated
-            feature, but unrelated calculators remain available.
-          </p>
-        </section>
+      <h3>7. Children’s Privacy</h3>
+      <p>
+        AllCalc is intended for users aged 13 and older and is not
+        directed toward children under 13. The Developer does not
+        knowingly collect personal information from children under 13.
+      </p>
+      <p>
+        If you are a parent or guardian and believe that a child’s
+        personal information has been improperly processed, please
+        contact us using the information below. We will review the
+        matter and take appropriate action.
+      </p>
 
-        <section class="policy-section">
-          <h2>4. Voice Search and Text-to-Speech</h2>
+      <h3>8. Medical, Financial, and Tax Disclaimer</h3>
+      <p>
+        Medical, health, financial, investment, and tax-related
+        calculations and reference information provided by the App
+        are intended for general informational and reference purposes
+        only.
+      </p>
+      <p>
+        This information is not a substitute for professional medical
+        diagnosis or treatment, financial or investment advice, or tax
+        or legal advice. The accuracy, completeness, and timeliness
+        of calculation results and external reference data cannot
+        always be guaranteed. Consult qualified professionals and
+        authoritative sources before making important decisions.
+      </p>
 
-          <p>
-            AllCalc's Voice Search feature uses Android's system speech
-            recognition service. Its read-aloud feature uses Android's
-            Text-to-Speech (TTS) service.
-          </p>
+      <h3>9. Changes to This Privacy Policy</h3>
+      <p>
+        We may update this Privacy Policy to reflect changes to the
+        App, third-party services, or applicable laws. Changes will
+        be published on this page, and the effective date will be
+        updated. Additional notice or consent will be provided where
+        required by applicable law.
+      </p>
 
-          <p>
-            <strong>AllCalc itself does not record or store your voice data.</strong>
-          </p>
+      <h3>10. Contact Us</h3>
+      <p>
+        If you have any questions or requests regarding this Privacy
+        Policy or the processing of your information, please contact us:
+      </p>
+      <address>
+        <strong>Developer:</strong> HAJINA<br>
+        <strong>Application:</strong> AllCalc<br>
+        <strong>Email:</strong>
+        <a href="mailto:loveyoyo8639@gmail.com">loveyoyo8639@gmail.com</a><br>
+        <strong>GitHub:</strong>
+        <a href="https://github.com/tomorrowisFire/allcalc">
+          github.com/tomorrowisFire/allcalc
+        </a>
+      </address>
+      <p class="meta">
+        Effective Date:
+        <time datetime="2026-12-31">December 31, 2026</time>
+      </p>
+    </article>
 
-          <p>
-            Speech recognition and speech synthesis are performed by
-            the Android system services or service providers configured
-            on your device. Depending on your service provider, device
-            settings, and installed speech engine, voice or text data
-            may be processed locally or over the internet.
-          </p>
-
-          <p class="note">
-            Data processing by these system services is governed by
-            the applicable service providers' privacy policies and
-            your device settings.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>5. External Services and Data Sharing</h2>
-
-          <p>
-            AllCalc does not sell your personal information or share
-            it with third parties for advertising or marketing purposes.
-          </p>
-
-          <p>
-            When you choose to fetch public exchange rates or open an
-            external link, your device may communicate with the
-            corresponding service or website. These external services
-            may receive technical information required for internet
-            communication, such as your IP address.
-          </p>
-
-          <p>
-            External websites and services are governed by their own
-            privacy policies. AllCalc does not control the privacy
-            practices of these external services.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>6. Advertising, Analytics, Tracking, and Purchases</h2>
-
-          <p>
-            AllCalc v1.0 is an unmonetized release.
-          </p>
-
-          <ul>
-            <li>No advertisements are displayed.</li>
-            <li>No advertising SDKs are included.</li>
-            <li>No analytics or user-tracking SDKs are included.</li>
-            <li>The Android Advertising ID (<code>AD_ID</code>) is not used.</li>
-            <li>No in-app billing functionality is included.</li>
-          </ul>
-        </section>
-
-        <section class="policy-section">
-          <h2>7. Data Retention and Security</h2>
-
-          <p>
-            Calculation history, saved items, and favorites remain in
-            the app's local storage on your device until you delete
-            them. You can remove this information using the app's
-            deletion options or by clearing the app's data through
-            Android settings.
-          </p>
-
-          <p>
-            Audio used by the Noise Meter and location coordinates
-            used by location-based calculators are not stored by
-            AllCalc and therefore have no retention period.
-          </p>
-
-          <p>
-            To help protect information stored on your device, we
-            recommend using device security features, such as a screen
-            lock, and keeping your operating system up to date.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>8. Medical, Financial, and Tax Disclaimer</h2>
-
-          <p>
-            Medical, health, financial, investment, and tax calculation
-            results provided by AllCalc are intended
-            <strong>for general informational and reference purposes only.</strong>
-          </p>
-
-          <ul>
-            <li>
-              Medical and health calculations are not a substitute for
-              professional medical advice, diagnosis, or treatment.
-            </li>
-            <li>
-              Financial and investment calculations do not constitute
-              financial advice or investment recommendations.
-            </li>
-            <li>
-              Tax calculations are not a substitute for professional
-              tax or legal advice.
-            </li>
-          </ul>
-
-          <p>
-            Actual results may vary depending on individual circumstances,
-            input values, applicable standards, exchange rates, and
-            changes in laws or regulations. Consult a qualified
-            professional or verify the information with official
-            sources before making important decisions.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>9. Children's Privacy</h2>
-
-          <p>
-            AllCalc does not knowingly collect or store personal
-            information from children. The same on-device data
-            processing principles described in this policy apply
-            to all users, including children.
-          </p>
-
-          <p>
-            If you are a parent or legal guardian and have concerns
-            about the handling of a child's personal information,
-            please contact us using the information below.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>10. Changes to This Privacy Policy</h2>
-
-          <p>
-            We may revise this Privacy Policy to reflect changes in
-            app functionality, data practices, or applicable laws.
-            When changes are made, the revised policy will be
-            published on this page and the effective date will be
-            updated.
-          </p>
-
-          <p>
-            For material changes, additional notice will be provided
-            as required by applicable law.
-          </p>
-        </section>
-
-        <section class="policy-section">
-          <h2>11. Contact Us</h2>
-
-          <p>
-            If you have any questions or requests regarding this
-            Privacy Policy or AllCalc's data practices, please
-            contact us using the information below.
-          </p>
-
-          <dl class="contact">
-            <dt>Application</dt>
-            <dd>AllCalc</dd>
-
-            <dt>Android package name</dt>
-            <dd><code>com.allcalc.app</code></dd>
-
-            <dt>Developer email</dt>
-            <dd>
-              <a href="mailto:support@allcalc.app">support@allcalc.app</a>
-            </dd>
-
-            <dt>GitHub</dt>
-            <dd>
-              <a href="https://github.com/tomorrowisFire/allcalc"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                https://github.com/tomorrowisFire/allcalc
-              </a>
-            </dd>
-          </dl>
-        </section>
-
-        <footer class="policy-footer">
-          <a href="#top">↑ Back to top</a>
-          <a href="#ko" lang="ko" hreflang="ko">한국어 버전 ↑</a>
-        </footer>
-
-      </article>
-
-    </main>
-
-    <footer class="site-footer">
-      <p>AllCalc · Android v1.0 · com.allcalc.app</p>
+    <footer>
+      <p>© 2026 HAJINA · AllCalc</p>
+      <a href="#top">맨 위로 · Back to top</a>
     </footer>
-
-  </div>
+  </main>
 </body>
 </html>
