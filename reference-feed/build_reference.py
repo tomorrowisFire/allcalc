@@ -283,9 +283,34 @@ def resolve_for_year(
 
 
 def main() -> None:
-    published_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
-    kst_year = published_utc.astimezone(ZoneInfo("Asia/Seoul")).year
-    rev = int(published_utc.timestamp())
+    run_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    published_utc = run_utc - dt.timedelta(minutes=2)
+    kst_year = run_utc.astimezone(ZoneInfo("Asia/Seoul")).year
+    rev = int(run_utc.strftime("%Y%m%d"))
+
+    usdkrw = fetch_usdkrw()
+    gold_krw, gold_asof, gold_valid_to = fetch_metal_krw_per_gram(
+        "XAU", usdkrw, published_utc, run_utc
+    )
+    silver_krw, silver_asof, silver_valid_to = fetch_metal_krw_per_gram(
+        "XAG", usdkrw, published_utc, run_utc
+    )
+    write_json(
+        "kr-gold.json",
+        price_doc(
+            "kr-gold", "g", "Gold-API / Frankfurter",
+            "https://api.gold-api.com/price/XAU", {"spot": gold_krw},
+            gold_asof, gold_asof, gold_valid_to, published_utc, rev,
+        ),
+    )
+    write_json(
+        "kr-silver.json",
+        price_doc(
+            "kr-silver", "g", "Gold-API / Frankfurter",
+            "https://api.gold-api.com/price/XAG", {"spot": silver_krw},
+            silver_asof, silver_asof, silver_valid_to, published_utc, rev,
+        ),
+    )
 
     for dataset_id, schedule in STATUTORY_SCHEDULES.items():
         unit, source, source_url, values, as_of, valid_from, valid_to = (
@@ -312,7 +337,11 @@ def main() -> None:
             ),
         )
 
+    write_json("holidays-KR.json", fetch_holidays(kst_year, published_utc, rev))
+    write_json("closes.json", fetch_closes(run_utc))
+
     if (ROOT / "privacy.html").is_file():
+        DOCS_DIR.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / "privacy.html", DOCS_DIR / "privacy.html")
 
 
