@@ -22,7 +22,7 @@ YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{}?interval=1d&ra
 
 TROY_OZ_G = Decimal("31.1034768")
 EFFECTIVE_2026 = "2026-01-01T00:00:00Z"
-EFFECTIVE_2027 = "2027-01-01T00:00:00Z"
+EFFECTIVE_2027 = "2026-12-31T15:00:00Z"
 VALID_TO_2027 = "2028-01-01T00:00:00Z"
 
 STOCK_SYMBOLS = [
